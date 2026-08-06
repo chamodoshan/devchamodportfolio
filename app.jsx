@@ -84,6 +84,8 @@ function AdminLoginModal({ onSuccess, onClose }) {
   );
 }
 
+const VALID_PAGES = ["apps", "privacy", "terms", "contact"];
+
 // ── App ───────────────────────────────────────────────────────────
 function App() {
   const [apps, setApps] = useStateApp(() => window.loadApps());
@@ -93,6 +95,20 @@ function App() {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
   const [isAdmin, setIsAdmin] = useStateApp(() => sessionStorage.getItem("studio:admin") === "1");
   const [loginOpen, setLoginOpen] = useStateApp(false);
+  const [page, setPage] = useStateApp(() => {
+    const h = window.location.hash.replace("#", "");
+    return VALID_PAGES.includes(h) ? h : "apps";
+  });
+
+  useEffectApp(() => {
+    const onHashChange = () => {
+      const h = window.location.hash.replace("#", "");
+      setPage(VALID_PAGES.includes(h) ? h : "apps");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   useEffectApp(() => { window.saveApps(apps); }, [apps]);
 
@@ -172,15 +188,22 @@ function App() {
     <>
       <Nav
         onAdd={onAdd}
-        onScrollTo={onScrollTo}
+        page={page}
         isAdmin={isAdmin}
         onLogoTripleClick={onLogoTripleClick}
       />
-      <Hero apps={apps} onScrollTo={onScrollTo} tagline={t.tagline} />
-      <AppsGrid apps={apps} onSelect={onSelect} onAdd={onAdd} layout={t.layout} isAdmin={isAdmin} />
-      <Featured apps={apps} selectedId={selectedId} onSelect={setSelectedId} onEdit={onEdit} isAdmin={isAdmin} />
-      <About apps={apps} />
-      <CTA onAdd={onAdd} isAdmin={isAdmin} />
+
+      {page === "apps" && (
+        <>
+          <Hero apps={apps} onScrollTo={onScrollTo} tagline={t.tagline} />
+          <AppsGrid apps={apps} onSelect={onSelect} onAdd={onAdd} layout={t.layout} isAdmin={isAdmin} />
+          <Featured apps={apps} selectedId={selectedId} onSelect={setSelectedId} onEdit={onEdit} isAdmin={isAdmin} />
+        </>
+      )}
+      {page === "privacy" && <PrivacyPolicy />}
+      {page === "terms" && <TermsConditions />}
+      {page === "contact" && <Contact onAdd={onAdd} isAdmin={isAdmin} />}
+
       <Footer />
 
       {isAdmin && (

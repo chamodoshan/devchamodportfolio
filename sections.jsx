@@ -27,7 +27,14 @@ function useScrollReveal() {
 // ─────────────────────────────────────────────────────────────────
 // Nav
 // ─────────────────────────────────────────────────────────────────
-function Nav({ onAdd, onScrollTo, isAdmin, onLogoTripleClick }) {
+const NAV_PAGES = [
+  { id: "apps", label: "apps" },
+  { id: "privacy", label: "privacy policy" },
+  { id: "terms", label: "terms & conditions" },
+  { id: "contact", label: "contact" },
+];
+
+function Nav({ onAdd, page, isAdmin, onLogoTripleClick }) {
   const [scrolled, setScrolled] = useState(false);
   const clickCountRef = useRef(0);
   const clickTimerRef = useRef(null);
@@ -65,10 +72,16 @@ function Nav({ onAdd, onScrollTo, isAdmin, onLogoTripleClick }) {
           <div className="mono" style={{ fontSize: 13, letterSpacing: "0.02em" }}>studio<span style={{ color: "var(--accent)" }}>.</span></div>
         </div>
         <div style={{ display: "flex", gap: 28, alignItems: "center" }}>
-          <a className="link" href="#apps" onClick={(e) => { e.preventDefault(); onScrollTo("apps"); }}>apps</a>
-          <a className="link" href="#featured" onClick={(e) => { e.preventDefault(); onScrollTo("featured"); }}>showcase</a>
-          <a className="link" href="#about" onClick={(e) => { e.preventDefault(); onScrollTo("about"); }}>about</a>
-          <a className="link" href="#contact" onClick={(e) => { e.preventDefault(); onScrollTo("contact"); }}>contact</a>
+          {NAV_PAGES.map((p) => (
+            <a
+              key={p.id}
+              className="link"
+              href={"#" + p.id}
+              style={page === p.id ? { color: "var(--fg)" } : {}}
+            >
+              {p.label}
+            </a>
+          ))}
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
           {isAdmin && (
@@ -77,9 +90,9 @@ function Nav({ onAdd, onScrollTo, isAdmin, onLogoTripleClick }) {
               <span style={{ fontSize: 14, lineHeight: 1 }}>＋</span> add app
             </button>
           )}
-          <button className="btn btn-primary" onClick={() => onScrollTo("contact")}>
+          <a className="btn btn-primary" href="#contact">
             get in touch <span className="arrow">→</span>
-          </button>
+          </a>
         </div>
       </div>
     </nav>
@@ -300,9 +313,16 @@ function AppCard({ app, idx, onClick, layout }) {
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-        <div className="glyph" style={{ color: app.accent, borderColor: app.accent + "55" }}>
-          {app.glyph || app.name?.[0] || "•"}
-        </div>
+        {app.icon ? (
+          <img src={app.icon} alt="" style={{
+            width: 56, height: 56, borderRadius: 14, objectFit: "cover",
+            border: "1px solid var(--line-soft)",
+          }} />
+        ) : (
+          <div className="glyph" style={{ color: app.accent, borderColor: app.accent + "55" }}>
+            {app.glyph || app.name?.[0] || "•"}
+          </div>
+        )}
         <div style={{ display: "flex", flexDirection: "column", gap: 6, alignItems: "flex-end" }}>
           <span className="mono" style={{ fontSize: 10, color: "var(--fg-3)", letterSpacing: "0.1em" }}>
             {String(idx + 1).padStart(2, "0")} / {app.year}
@@ -311,6 +331,12 @@ function AppCard({ app, idx, onClick, layout }) {
             <span className="dot" style={{ background: app.status === "Live" ? "oklch(0.78 0.15 145)" : app.accent }}></span>
             {app.status}
           </span>
+          {(() => {
+            const rating = app.metrics?.find((m) => m.k === "rating")?.v;
+            return rating && rating !== "—" ? (
+              <span className="pill"><span style={{ color: "var(--accent-5)" }}>★</span> {rating}</span>
+            ) : null;
+          })()}
         </div>
       </div>
 
@@ -425,13 +451,20 @@ function Featured({ apps, selectedId, onSelect, onEdit, isAdmin }) {
                   <div style={{ width: 40 }}></div>
                 </div>
                 <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 18, padding: 24 }}>
-                  <div style={{
-                    width: 96, height: 96, border: "1px solid " + app.accent + "66",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    fontFamily: "var(--serif)", fontStyle: "italic", fontSize: 64, color: app.accent,
-                  }}>
-                    {app.glyph || app.name[0]}
-                  </div>
+                  {app.icon ? (
+                    <img src={app.icon} alt="" style={{
+                      width: 96, height: 96, borderRadius: 22, objectFit: "cover",
+                      border: "1px solid " + app.accent + "66",
+                    }} />
+                  ) : (
+                    <div style={{
+                      width: 96, height: 96, border: "1px solid " + app.accent + "66",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      fontFamily: "var(--serif)", fontStyle: "italic", fontSize: 64, color: app.accent,
+                    }}>
+                      {app.glyph || app.name[0]}
+                    </div>
+                  )}
                   <span className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.12em", textAlign: "center" }}>
                     [ product screenshot ]
                   </span>
@@ -523,96 +556,17 @@ function Featured({ apps, selectedId, onSelect, onEdit, isAdmin }) {
 }
 
 // ─────────────────────────────────────────────────────────────────
-// About / Stats
+// Contact
 // ─────────────────────────────────────────────────────────────────
-function About({ apps }) {
-  const totalUsers = apps.reduce((acc, a) => {
-    const u = a.metrics?.[0]?.v || "0";
-    const n = parseFloat(u.replace(/[^0-9.]/g, "")) || 0;
-    const mult = /M/i.test(u) ? 1_000_000 : /k/i.test(u) ? 1000 : 1;
-    return acc + n * mult;
-  }, 0);
-  const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "k" : String(n);
-
-  const stats = [
-    { k: "apps in catalog", v: apps.length },
-    { k: "total reach", v: fmt(totalUsers) },
-    { k: "platforms covered", v: new Set(apps.flatMap((a) => a.platforms || [])).size },
-    { k: "years shipping", v: 6 },
-  ];
-
+function Contact({ onAdd, isAdmin }) {
   return (
-    <section id="about" style={{ padding: "100px 0", position: "relative" }}>
+    <section id="contact" style={{ padding: "160px 0 80px", position: "relative", minHeight: "100vh" }}>
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "0.9fr 1.1fr", gap: 72, alignItems: "start" }}>
-          <div className="reveal">
-            <span className="eyebrow">about the studio</span>
-            <h2 style={{
-              fontSize: "clamp(36px, 4.5vw, 60px)", letterSpacing: "-0.03em",
-              lineHeight: 1.02, margin: "20px 0 28px", fontWeight: 500,
-            }}>
-              One person. <br />
-              <span className="serif-it" style={{ color: "var(--accent)" }}>Six apps.</span> <br />
-              Zero meetings.
-            </h2>
-            <p style={{ fontSize: 16, lineHeight: 1.65, color: "var(--fg-2)", maxWidth: 480 }}>
-              I make software the slow way — sketching by hand, prototyping in a single file, sweating the typography and the haptics. Every release is opinionated, local-first, and built to outlast its category's trend cycle.
-            </p>
-          </div>
-          <div className="reveal" data-delay="1" style={{
-            display: "grid", gridTemplateColumns: "repeat(2, 1fr)",
-            border: "1px solid var(--line-soft)",
-          }}>
-            {stats.map((s, i) => (
-              <div key={i} style={{
-                padding: "32px 28px",
-                borderRight: i % 2 === 0 ? "1px solid var(--line-soft)" : "none",
-                borderBottom: i < 2 ? "1px solid var(--line-soft)" : "none",
-              }}>
-                <div style={{ fontSize: 56, fontWeight: 500, letterSpacing: "-0.04em", lineHeight: 1 }}>{s.v}</div>
-                <div className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.12em", textTransform: "uppercase", marginTop: 12 }}>{s.k}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Process band */}
-        <div className="reveal" data-delay="2" style={{ marginTop: 120, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 0, border: "1px solid var(--line-soft)" }}>
-          {[
-            { n: "01", t: "sketch", d: "Pen on paper before pixels. If it doesn't survive a napkin, it doesn't get built." },
-            { n: "02", t: "prototype", d: "One HTML file. Real interactions. Show, don't slidedeck." },
-            { n: "03", t: "build", d: "Local-first stacks, no telemetry, no analytics SDKs you can't read." },
-            { n: "04", t: "ship", d: "Quiet launches. Real users. Iterate on signal, not metrics." },
-          ].map((p, i) => (
-            <div key={i} style={{
-              padding: "28px 24px 32px",
-              borderRight: i < 3 ? "1px solid var(--line-soft)" : "none",
-              display: "flex", flexDirection: "column", gap: 12,
-              minHeight: 200,
-            }}>
-              <span className="mono" style={{ fontSize: 11, color: "var(--accent)", letterSpacing: "0.12em" }}>{p.n}</span>
-              <h4 style={{ fontSize: 22, fontWeight: 500, margin: 0, letterSpacing: "-0.02em" }}>{p.t}</h4>
-              <p style={{ fontSize: 13, lineHeight: 1.55, color: "var(--fg-2)", margin: 0 }}>{p.d}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────────
-// CTA + Footer
-// ─────────────────────────────────────────────────────────────────
-function CTA({ onAdd, isAdmin }) {
-  return (
-    <section id="contact" style={{ padding: "120px 0 80px", position: "relative" }}>
-      <div className="container">
-        <div className="reveal" style={{
+        <div className="reveal is-in" style={{
           border: "1px solid var(--line-soft)",
           padding: "80px 64px",
           background:
-            "linear-gradient(135deg, oklch(0.96 0.06 32) 0%, oklch(0.97 0.05 85) 35%, oklch(0.96 0.05 195) 70%, oklch(0.96 0.06 290) 100%)",
+            "linear-gradient(135deg, oklch(0.24 0.06 32) 0%, oklch(0.25 0.05 85) 35%, oklch(0.23 0.05 195) 70%, oklch(0.24 0.06 290) 100%)",
           position: "relative", overflow: "hidden",
         }}>
           <div className="aurora a" style={{ opacity: 0.25, top: -80, left: "30%" }}></div>
@@ -652,6 +606,100 @@ function CTA({ onAdd, isAdmin }) {
   );
 }
 
+// ─────────────────────────────────────────────────────────────────
+// Legal pages (Privacy Policy / Terms & Conditions)
+// ─────────────────────────────────────────────────────────────────
+function LegalPage({ eyebrow, title, updated, children }) {
+  return (
+    <section style={{ padding: "160px 0 100px", position: "relative", minHeight: "100vh" }}>
+      <div className="container" style={{ maxWidth: 780 }}>
+        <div className="reveal is-in">
+          <span className="eyebrow">{eyebrow}</span>
+          <h1 style={{
+            fontSize: "clamp(36px, 5vw, 56px)", letterSpacing: "-0.03em",
+            lineHeight: 1.05, margin: "20px 0 12px", fontWeight: 500,
+          }}>
+            {title}
+          </h1>
+          <p className="mono" style={{ fontSize: 12, color: "var(--fg-3)", letterSpacing: "0.06em", marginBottom: 48 }}>
+            last updated {updated}
+          </p>
+          <div className="legal-body">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PrivacyPolicy() {
+  return (
+    <LegalPage eyebrow="legal" title="Privacy Policy" updated="August 2026">
+      <p>
+        This studio (“we”, “our”) builds the apps listed in the catalog on this site. This page explains,
+        in plain terms, what happens to your data when you use this website and, at a general level, our
+        approach to data in the apps themselves.
+      </p>
+      <h3>This website</h3>
+      <p>
+        This site does not use cookies or third-party trackers. The apps catalog is stored locally in your
+        browser (<code>localStorage</code>) so admin edits persist between visits — that data never leaves
+        your device. Fonts are loaded from Google Fonts, which may see your IP address as part of serving
+        the font files.
+      </p>
+      <h3>Our apps</h3>
+      <p>
+        Each app listed here may collect different data depending on what it does — for example, account
+        details, content you create, or crash diagnostics. Wherever possible we favor local-first storage
+        and avoid collecting more than an app needs to function. For specifics on a particular app, check
+        its App Store listing or contact us using the details on the Contact page.
+      </p>
+      <h3>Your choices</h3>
+      <p>
+        You can request details about, or deletion of, any data associated with your account in one of our
+        apps by reaching out via the Contact page. We'll respond as quickly as we can.
+      </p>
+      <p style={{ color: "var(--fg-3)", fontSize: 13, marginTop: 40 }}>
+        This is a general template — replace it with wording specific to your apps' actual data practices
+        before relying on it for App Store submission or legal compliance.
+      </p>
+    </LegalPage>
+  );
+}
+
+function TermsConditions() {
+  return (
+    <LegalPage eyebrow="legal" title="Terms & Conditions" updated="August 2026">
+      <p>
+        By downloading, installing, or using any app listed on this site, you agree to these terms. If you
+        don't agree, please don't use the apps.
+      </p>
+      <h3>Use of the apps</h3>
+      <p>
+        Our apps are provided for your personal use. You agree not to reverse-engineer, resell, or misuse
+        them in ways that violate the platform (App Store) terms they were distributed under.
+      </p>
+      <h3>No warranty</h3>
+      <p>
+        These are small, independently-built apps. They're provided “as is”, without warranty of any kind.
+        We work to keep them reliable, but we can't guarantee they'll be error-free or available at all times.
+      </p>
+      <h3>Changes</h3>
+      <p>
+        We may update an app's features, or these terms, over time. Continued use of an app after an update
+        means you accept the current terms.
+      </p>
+      <h3>Contact</h3>
+      <p>
+        Questions about these terms? Reach out via the Contact page.
+      </p>
+      <p style={{ color: "var(--fg-3)", fontSize: 13, marginTop: 40 }}>
+        This is a general template — replace it with wording specific to your apps before relying on it for
+        App Store submission or legal compliance.
+      </p>
+    </LegalPage>
+  );
+}
+
 function Footer() {
   return (
     <footer style={{ padding: "32px 0 48px", position: "relative" }}>
@@ -659,14 +707,16 @@ function Footer() {
         <span className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>
           © 2026 studio · made with care · no cookies, no trackers
         </span>
-        <span className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>
-          ⌘ + K — coming soon
-        </span>
+        <div style={{ display: "flex", gap: 20 }}>
+          <a href="#privacy" className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>privacy</a>
+          <a href="#terms" className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>terms</a>
+          <a href="#contact" className="mono" style={{ fontSize: 11, color: "var(--fg-3)", letterSpacing: "0.08em" }}>contact</a>
+        </div>
       </div>
     </footer>
   );
 }
 
 Object.assign(window, {
-  Nav, Hero, AppsGrid, Featured, About, CTA, Footer, useScrollReveal, useRef,
+  Nav, Hero, AppsGrid, Featured, Contact, PrivacyPolicy, TermsConditions, Footer, useScrollReveal, useRef,
 });

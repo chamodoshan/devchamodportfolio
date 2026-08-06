@@ -179,6 +179,8 @@ function newAppTemplate() {
     platforms: ["macOS"],
     accent: "oklch(0.65 0.20 32)",
     glyph: "",
+    icon: null,
+    appStoreUrl: "",
     metrics: [
       { k: "users", v: "—" },
       { k: "rating", v: "—" },

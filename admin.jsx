@@ -2,16 +2,113 @@
 
 const { useState: useStateA, useEffect: useEffectA } = React;
 
+// ── App Store lookup (JSONP — itunes.apple.com/lookup has no CORS header) ──
+function extractAppStoreId(input) {
+  const trimmed = (input || "").trim();
+  if (/^\d+$/.test(trimmed)) return trimmed;
+  const m = trimmed.match(/id(\d{6,})/);
+  return m ? m[1] : null;
+}
+
+function fetchITunesApp(appId) {
+  return new Promise((resolve, reject) => {
+    const cbName = "__itunesCb" + Date.now() + Math.floor(Math.random() * 1e6);
+    const script = document.createElement("script");
+    const cleanup = () => { delete window[cbName]; script.remove(); };
+    const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 10000);
+    window[cbName] = (data) => { clearTimeout(timer); cleanup(); resolve(data); };
+    script.onerror = () => { clearTimeout(timer); cleanup(); reject(new Error("network")); };
+    script.src = "https://itunes.apple.com/lookup?id=" + encodeURIComponent(appId) + "&callback=" + cbName;
+    document.body.appendChild(script);
+  });
+}
+
+const GENRE_TO_CATEGORY = {
+  "Productivity": "Productivity", "Utilities": "Productivity", "Business": "Productivity",
+  "Developer Tools": "Developer",
+  "Health & Fitness": "Health", "Medical": "Health",
+  "Finance": "Finance",
+  "Photo & Video": "Creative", "Graphics & Design": "Creative", "Music": "Creative",
+  "Reference": "Notes", "Education": "Notes",
+};
+const mapCategory = (genre) => GENRE_TO_CATEGORY[genre] || "Other";
+
+function derivePlatforms(devices) {
+  const set = new Set();
+  (devices || []).forEach((d) => {
+    if (d.startsWith("iPhone") || d.startsWith("iPod")) set.add("iOS");
+    else if (d.startsWith("iPad")) set.add("iPadOS");
+    else if (d.startsWith("Mac")) set.add("macOS");
+    else if (d.startsWith("Watch")) set.add("watchOS");
+  });
+  if (set.size === 0) set.add("iOS");
+  return Array.from(set);
+}
+
+function deriveTagline(desc) {
+  if (!desc) return "";
+  const firstLine = desc.split("\n")[0];
+  const firstSentence = firstLine.split(/(?<=[.!?])\s/)[0] || firstLine;
+  return firstSentence.length > 140 ? firstSentence.slice(0, 137) + "…" : firstSentence;
+}
+
+function fmtCount(n) {
+  if (n == null) return "—";
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + "k";
+  return String(n);
+}
+
 function AdminSheet({ open, onClose, editing, onSave, onDelete }) {
   const [form, setForm] = useStateA(null);
+  const [storeUrl, setStoreUrl] = useStateA("");
+  const [fetching, setFetching] = useStateA(false);
+  const [fetchError, setFetchError] = useStateA(null);
 
   useEffectA(() => {
     if (open && editing) {
       setForm(JSON.parse(JSON.stringify(editing)));
+      setStoreUrl(editing.appStoreUrl || "");
+      setFetchError(null);
     } else if (!open) {
-      setTimeout(() => setForm(null), 400);
+      setTimeout(() => { setForm(null); setStoreUrl(""); setFetchError(null); }, 400);
     }
   }, [open, editing]);
+
+  const onFetchStore = async () => {
+    const id = extractAppStoreId(storeUrl);
+    if (!id) { setFetchError("Couldn't find an App Store ID in that URL."); return; }
+    setFetching(true);
+    setFetchError(null);
+    try {
+      const data = await fetchITunesApp(id);
+      if (!data.resultCount) { setFetchError("No app found for that URL."); return; }
+      const r = data.results[0];
+      setForm((f) => ({
+        ...f,
+        name: r.trackName || f.name,
+        tagline: deriveTagline(r.description) || f.tagline,
+        description: r.description || f.description,
+        category: mapCategory(r.primaryGenreName),
+        status: "Live",
+        year: r.releaseDate ? new Date(r.releaseDate).getFullYear() : f.year,
+        platforms: derivePlatforms(r.supportedDevices),
+        glyph: f.glyph || (r.trackName ? r.trackName[0] : f.glyph),
+        icon: r.artworkUrl512 || r.artworkUrl100 || r.artworkUrl60 || f.icon,
+        link: r.trackViewUrl || f.link,
+        appStoreUrl: r.trackViewUrl || storeUrl,
+        metrics: [
+          { k: "ratings", v: fmtCount(r.userRatingCount) },
+          { k: "rating", v: r.averageUserRating != null ? r.averageUserRating.toFixed(1) : "—" },
+          { k: "version", v: r.version || "—" },
+        ],
+      }));
+    } catch (e) {
+      setFetchError("Couldn't reach the App Store. Try again.");
+    } finally {
+      setFetching(false);
+    }
+  };
 
   useEffectA(() => {
     if (!open) return;
@@ -48,14 +145,54 @@ function AdminSheet({ open, onClose, editing, onSave, onDelete }) {
                   style={{ fontSize: 18, padding: "8px 12px" }}>✕</button>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 110px", gap: 14 }}>
+        <div className="field">
+          <label>fetch from app store</label>
+          <div style={{ display: "flex", gap: 10 }}>
+            <input
+              style={{ flex: 1 }} type="text" value={storeUrl}
+              onChange={(e) => { setStoreUrl(e.target.value); setFetchError(null); }}
+              onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), onFetchStore())}
+              placeholder="https://apps.apple.com/us/app/.../id123456789"
+            />
+            <button type="button" className="btn" onClick={onFetchStore} disabled={fetching}
+                    style={{ opacity: fetching ? 0.6 : 1, whiteSpace: "nowrap" }}>
+              {fetching ? "fetching…" : "fetch details"}
+            </button>
+          </div>
+          {fetchError && (
+            <p className="mono" style={{ fontSize: 11, color: "oklch(0.65 0.20 28)", margin: "4px 0 0", letterSpacing: "0.04em" }}>
+              {fetchError}
+            </p>
+          )}
+          {!fetchError && (
+            <p style={{ fontSize: 12, color: "var(--fg-3)", margin: "4px 0 0" }}>
+              Paste an App Store link and we'll pull the name, description, category, rating and icon for you.
+            </p>
+          )}
+        </div>
+
+        <hr className="hr" style={{ margin: "20px 0" }} />
+
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 64px 64px", gap: 14 }}>
           <div className="field">
             <label>name</label>
-            <input type="text" value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Lumen" autoFocus />
+            <input type="text" value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Lumen" />
           </div>
           <div className="field">
             <label>glyph</label>
             <input type="text" maxLength={2} value={form.glyph} onChange={(e) => set("glyph", e.target.value)} placeholder="L" />
+          </div>
+          <div className="field">
+            <label>icon</label>
+            <div style={{
+              width: 40, height: 40, borderRadius: 8, overflow: "hidden",
+              border: "1px solid var(--line-soft)", background: "var(--surface)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+            }}>
+              {form.icon
+                ? <img src={form.icon} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                : <span className="mono" style={{ fontSize: 9, color: "var(--fg-3)" }}>—</span>}
+            </div>
           </div>
         </div>
 
