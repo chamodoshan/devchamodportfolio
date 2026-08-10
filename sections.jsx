@@ -633,60 +633,63 @@ function LegalPage({ eyebrow, title, updated, children }) {
 
 function PrivacyPolicy() {
   return (
-    <LegalPage eyebrow="legal" title="Privacy Policy" updated="May 18, 2025">
+    <LegalPage eyebrow="legal" title="Privacy Policy" updated="August 10, 2026">
       <p>
-        This Privacy Policy describes how Omni Timer (“we,” “us,” or “our”) handles information when you
-        use our iOS application (“App”).
+        This Privacy Policy describes how Chamod Oshan (“we,” “us,” or “our”) handles information across
+        the iOS applications listed on this site (each, an “App”).
       </p>
 
       <h3>1. Information We Collect</h3>
       <p>
-        We do not collect or store any personally identifiable information on our servers. All timer data
-        you create is stored locally on your device using CoreData and is never transmitted to us.
+        We do not collect or store any personally identifiable information on our servers. Content and
+        settings you create within an App — such as entries, preferences, or saved items — are stored
+        locally on your device using standard iOS storage (for example, CoreData, UserDefaults, or the file
+        system) and are not transmitted to us, unless that App's own listing states otherwise.
       </p>
       <p>
         <strong>Device &amp; Usage Data.</strong> We do not collect device identifiers, usage analytics, or
         crash reports directly. Any such data collection is governed by Apple's own privacy practices.
       </p>
       <p>
-        <strong>Local Notifications.</strong> The App requests permission to send local notifications to
-        alert you when timers complete. These notifications are processed entirely on your device. We do
-        not access or store notification content.
+        <strong>Local Notifications.</strong> Some Apps may request permission to send local notifications
+        — for reminders, alerts, or timers. These notifications are processed entirely on your device. We
+        do not access or store notification content.
       </p>
       <p>
-        <strong>Live Activities.</strong> The App uses Apple's Live Activities feature to display timer
-        information on your Lock Screen and Dynamic Island. This data is processed locally on your device.
+        <strong>Live Activities &amp; Widgets.</strong> Some Apps may use Apple's Live Activities or
+        WidgetKit to display information on your Lock Screen, Dynamic Island, or Home Screen. This data is
+        processed locally on your device.
       </p>
 
       <h3>2. Data Storage</h3>
       <p>
-        All timer data (names, durations, settings) is stored locally on your device. We have no access to
-        this data. Uninstalling the App permanently removes all locally stored data.
+        Data created within an App (such as names, content, and settings) is stored locally on your device.
+        We have no access to this data. Uninstalling an App permanently removes its locally stored data.
       </p>
 
       <h3>3. Children's Privacy</h3>
       <p>
-        The App is not directed to children under the age of 13. We do not knowingly collect personal
-        information from children. If you believe a child has provided personal information through the
-        App, please contact us and we will take steps to remove such information.
+        Our Apps are not directed to children under the age of 13. We do not knowingly collect personal
+        information from children. If you believe a child has provided personal information through one of
+        our Apps, please contact us and we will take steps to remove such information.
       </p>
 
       <h3>4. Third-Party Services</h3>
       <p>
-        The App does not integrate any third-party advertising or analytics services. All functionality
-        runs locally on your device.
+        Our Apps do not integrate third-party advertising or analytics services, unless explicitly stated
+        in that App's own description. Functionality generally runs locally on your device.
       </p>
 
       <h3>5. Your Rights</h3>
       <p>
-        Since we do not collect personal data, there is no personal data to access, correct, or delete on
-        our end.
+        Since we do not collect personal data, there is generally no personal data for us to access,
+        correct, or delete on our end.
       </p>
 
       <h3>6. Changes to This Policy</h3>
       <p>
-        We may update this Privacy Policy from time to time. Any changes will be reflected in the App and
-        the “Last updated” date above. Continued use of the App after changes constitutes acceptance of the
+        We may update this Privacy Policy from time to time. Any changes will be reflected on this page and
+        the “Last updated” date above. Continued use of an App after changes constitutes acceptance of the
         revised policy.
       </p>
 
@@ -701,44 +704,44 @@ function PrivacyPolicy() {
 
 function TermsConditions() {
   return (
-    <LegalPage eyebrow="legal" title="Terms & Conditions" updated="May 18, 2025">
+    <LegalPage eyebrow="legal" title="Terms & Conditions" updated="August 10, 2026">
       <p>
-        Please read these Terms &amp; Conditions (“Terms”) carefully before using the Omni Timer
-        application (“App”) operated by Chamod Oshan (“we,” “us,” or “our”).
+        Please read these Terms &amp; Conditions (“Terms”) carefully before using any of the applications
+        listed on this site (each, an “App”), operated by Chamod Oshan (“we,” “us,” or “our”).
       </p>
 
       <h3>1. Acceptance of Terms</h3>
       <p>
-        By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not
-        agree to these Terms, do not use the App.
+        By downloading, installing, or using an App, you agree to be bound by these Terms. If you do not
+        agree to these Terms, do not use that App.
       </p>
 
       <h3>2. License</h3>
       <p>
-        We grant you a limited, non-exclusive, non-transferable, revocable license to use the App for your
+        We grant you a limited, non-exclusive, non-transferable, revocable license to use each App for your
         personal, non-commercial purposes, subject to these Terms and Apple's App Store Terms of Service.
       </p>
 
       <h3>3. Permitted Use</h3>
-      <p>You agree to use the App only for lawful purposes. You must not:</p>
+      <p>You agree to use our Apps only for lawful purposes. You must not:</p>
       <ul>
-        <li>Attempt to reverse-engineer, decompile, or disassemble the App</li>
-        <li>Use the App in any way that could damage, disable, or impair the App</li>
-        <li>Attempt to gain unauthorized access to any part of the App</li>
-        <li>Use the App for any commercial purpose without our prior written consent</li>
+        <li>Attempt to reverse-engineer, decompile, or disassemble any App</li>
+        <li>Use an App in any way that could damage, disable, or impair it</li>
+        <li>Attempt to gain unauthorized access to any part of an App</li>
+        <li>Use an App for any commercial purpose without our prior written consent</li>
       </ul>
 
       <h3>4. Intellectual Property</h3>
       <p>
-        The App, including all content, features, and functionality, is owned by us and protected by
+        Each App, including all content, features, and functionality, is owned by us and protected by
         applicable intellectual property laws. You must not reproduce, distribute, or create derivative
-        works from the App without our express written permission.
+        works from an App without our express written permission.
       </p>
 
       <h3>5. Disclaimer of Warranties</h3>
       <p>
-        The App is provided on an “AS IS” and “AS AVAILABLE” basis without warranties of any kind, either
-        express or implied. We do not warrant that the App will be uninterrupted, error-free, or free of
+        Our Apps are provided on an “AS IS” and “AS AVAILABLE” basis without warranties of any kind, either
+        express or implied. We do not warrant that an App will be uninterrupted, error-free, or free of
         viruses or other harmful components.
       </p>
 
@@ -746,12 +749,12 @@ function TermsConditions() {
       <p>
         To the fullest extent permitted by applicable law, we shall not be liable for any indirect,
         incidental, special, consequential, or punitive damages arising from your use of or inability to
-        use the App, even if we have been advised of the possibility of such damages.
+        use an App, even if we have been advised of the possibility of such damages.
       </p>
 
-      <h3>7. Changes to the App</h3>
+      <h3>7. Changes to an App</h3>
       <p>
-        We reserve the right to modify, suspend, or discontinue the App (or any part thereof) at any time,
+        We reserve the right to modify, suspend, or discontinue any App (or any part thereof) at any time,
         with or without notice. We shall not be liable to you or any third party for any such modification,
         suspension, or discontinuation.
       </p>
@@ -759,7 +762,7 @@ function TermsConditions() {
       <h3>8. Changes to These Terms</h3>
       <p>
         We may revise these Terms at any time. We will notify you of any material changes by updating the
-        “Last updated” date. Your continued use of the App after changes are posted constitutes your
+        “Last updated” date. Your continued use of an App after changes are posted constitutes your
         acceptance of the revised Terms.
       </p>
 
