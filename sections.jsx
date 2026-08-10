@@ -633,34 +633,67 @@ function LegalPage({ eyebrow, title, updated, children }) {
 
 function PrivacyPolicy() {
   return (
-    <LegalPage eyebrow="legal" title="Privacy Policy" updated="August 2026">
+    <LegalPage eyebrow="legal" title="Privacy Policy" updated="May 18, 2025">
       <p>
-        This studio (“we”, “our”) builds the apps listed in the catalog on this site. This page explains,
-        in plain terms, what happens to your data when you use this website and, at a general level, our
-        approach to data in the apps themselves.
+        This Privacy Policy describes how Omni Timer (“we,” “us,” or “our”) handles information when you
+        use our iOS application (“App”).
       </p>
-      <h3>This website</h3>
+
+      <h3>1. Information We Collect</h3>
       <p>
-        This site does not use cookies or third-party trackers. The apps catalog is stored locally in your
-        browser (<code>localStorage</code>) so admin edits persist between visits — that data never leaves
-        your device. Fonts are loaded from Google Fonts, which may see your IP address as part of serving
-        the font files.
+        We do not collect or store any personally identifiable information on our servers. All timer data
+        you create is stored locally on your device using CoreData and is never transmitted to us.
       </p>
-      <h3>Our apps</h3>
       <p>
-        Each app listed here may collect different data depending on what it does — for example, account
-        details, content you create, or crash diagnostics. Wherever possible we favor local-first storage
-        and avoid collecting more than an app needs to function. For specifics on a particular app, check
-        its App Store listing or contact us using the details on the Contact page.
+        <strong>Device &amp; Usage Data.</strong> We do not collect device identifiers, usage analytics, or
+        crash reports directly. Any such data collection is governed by Apple's own privacy practices.
       </p>
-      <h3>Your choices</h3>
       <p>
-        You can request details about, or deletion of, any data associated with your account in one of our
-        apps by reaching out via the Contact page. We'll respond as quickly as we can.
+        <strong>Local Notifications.</strong> The App requests permission to send local notifications to
+        alert you when timers complete. These notifications are processed entirely on your device. We do
+        not access or store notification content.
       </p>
-      <p style={{ color: "var(--fg-3)", fontSize: 13, marginTop: 40 }}>
-        This is a general template — replace it with wording specific to your apps' actual data practices
-        before relying on it for App Store submission or legal compliance.
+      <p>
+        <strong>Live Activities.</strong> The App uses Apple's Live Activities feature to display timer
+        information on your Lock Screen and Dynamic Island. This data is processed locally on your device.
+      </p>
+
+      <h3>2. Data Storage</h3>
+      <p>
+        All timer data (names, durations, settings) is stored locally on your device. We have no access to
+        this data. Uninstalling the App permanently removes all locally stored data.
+      </p>
+
+      <h3>3. Children's Privacy</h3>
+      <p>
+        The App is not directed to children under the age of 13. We do not knowingly collect personal
+        information from children. If you believe a child has provided personal information through the
+        App, please contact us and we will take steps to remove such information.
+      </p>
+
+      <h3>4. Third-Party Services</h3>
+      <p>
+        The App does not integrate any third-party advertising or analytics services. All functionality
+        runs locally on your device.
+      </p>
+
+      <h3>5. Your Rights</h3>
+      <p>
+        Since we do not collect personal data, there is no personal data to access, correct, or delete on
+        our end.
+      </p>
+
+      <h3>6. Changes to This Policy</h3>
+      <p>
+        We may update this Privacy Policy from time to time. Any changes will be reflected in the App and
+        the “Last updated” date above. Continued use of the App after changes constitutes acceptance of the
+        revised policy.
+      </p>
+
+      <h3>7. Contact Us</h3>
+      <p>
+        If you have questions about this Privacy Policy, please contact us at{" "}
+        <a href="mailto:chamodoshan74@gmail.com" style={{ color: "var(--accent)" }}>chamodoshan74@gmail.com</a>.
       </p>
     </LegalPage>
   );
@@ -668,33 +701,78 @@ function PrivacyPolicy() {
 
 function TermsConditions() {
   return (
-    <LegalPage eyebrow="legal" title="Terms & Conditions" updated="August 2026">
+    <LegalPage eyebrow="legal" title="Terms & Conditions" updated="May 18, 2025">
       <p>
-        By downloading, installing, or using any app listed on this site, you agree to these terms. If you
-        don't agree, please don't use the apps.
+        Please read these Terms &amp; Conditions (“Terms”) carefully before using the Omni Timer
+        application (“App”) operated by Chamod Oshan (“we,” “us,” or “our”).
       </p>
-      <h3>Use of the apps</h3>
+
+      <h3>1. Acceptance of Terms</h3>
       <p>
-        Our apps are provided for your personal use. You agree not to reverse-engineer, resell, or misuse
-        them in ways that violate the platform (App Store) terms they were distributed under.
+        By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not
+        agree to these Terms, do not use the App.
       </p>
-      <h3>No warranty</h3>
+
+      <h3>2. License</h3>
       <p>
-        These are small, independently-built apps. They're provided “as is”, without warranty of any kind.
-        We work to keep them reliable, but we can't guarantee they'll be error-free or available at all times.
+        We grant you a limited, non-exclusive, non-transferable, revocable license to use the App for your
+        personal, non-commercial purposes, subject to these Terms and Apple's App Store Terms of Service.
       </p>
-      <h3>Changes</h3>
+
+      <h3>3. Permitted Use</h3>
+      <p>You agree to use the App only for lawful purposes. You must not:</p>
+      <ul>
+        <li>Attempt to reverse-engineer, decompile, or disassemble the App</li>
+        <li>Use the App in any way that could damage, disable, or impair the App</li>
+        <li>Attempt to gain unauthorized access to any part of the App</li>
+        <li>Use the App for any commercial purpose without our prior written consent</li>
+      </ul>
+
+      <h3>4. Intellectual Property</h3>
       <p>
-        We may update an app's features, or these terms, over time. Continued use of an app after an update
-        means you accept the current terms.
+        The App, including all content, features, and functionality, is owned by us and protected by
+        applicable intellectual property laws. You must not reproduce, distribute, or create derivative
+        works from the App without our express written permission.
       </p>
-      <h3>Contact</h3>
+
+      <h3>5. Disclaimer of Warranties</h3>
       <p>
-        Questions about these terms? Reach out via the Contact page.
+        The App is provided on an “AS IS” and “AS AVAILABLE” basis without warranties of any kind, either
+        express or implied. We do not warrant that the App will be uninterrupted, error-free, or free of
+        viruses or other harmful components.
       </p>
-      <p style={{ color: "var(--fg-3)", fontSize: 13, marginTop: 40 }}>
-        This is a general template — replace it with wording specific to your apps before relying on it for
-        App Store submission or legal compliance.
+
+      <h3>6. Limitation of Liability</h3>
+      <p>
+        To the fullest extent permitted by applicable law, we shall not be liable for any indirect,
+        incidental, special, consequential, or punitive damages arising from your use of or inability to
+        use the App, even if we have been advised of the possibility of such damages.
+      </p>
+
+      <h3>7. Changes to the App</h3>
+      <p>
+        We reserve the right to modify, suspend, or discontinue the App (or any part thereof) at any time,
+        with or without notice. We shall not be liable to you or any third party for any such modification,
+        suspension, or discontinuation.
+      </p>
+
+      <h3>8. Changes to These Terms</h3>
+      <p>
+        We may revise these Terms at any time. We will notify you of any material changes by updating the
+        “Last updated” date. Your continued use of the App after changes are posted constitutes your
+        acceptance of the revised Terms.
+      </p>
+
+      <h3>9. Governing Law</h3>
+      <p>
+        These Terms shall be governed by and construed in accordance with applicable laws, without regard
+        to conflict of law principles.
+      </p>
+
+      <h3>10. Contact Us</h3>
+      <p>
+        If you have questions about these Terms, please contact us at{" "}
+        <a href="mailto:chamodoshan74@gmail.com" style={{ color: "var(--accent)" }}>chamodoshan74@gmail.com</a>.
       </p>
     </LegalPage>
   );
