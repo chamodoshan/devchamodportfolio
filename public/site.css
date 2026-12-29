@@ -1,0 +1,116 @@
+@font-face {
+  font-family: "Gabarito"; src: url("/assets/gabarito-latin.woff2") format("woff2");
+  font-weight: 400 900; font-display: swap;
+}
+:root {
+  --papaya: #FF7240; --leaf: #0F3A30; --flesh: #FFC845; --blush: #FFE4D6;
+  --paper: #FFF8F4; --leaf-soft: #3C5E55;
+  --app: #07776D; /* SimpleDiet teal */
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--leaf);
+  font: 500 18px/1.6 "Gabarito", system-ui, sans-serif;
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+main { flex: 1; }
+img { max-width: 100%; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3 { font-weight: 800; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(30px, 4vw, 44px); }
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding-inline: 24px; }
+.section { padding-block: clamp(56px, 8vw, 104px); }
+.lead { text-wrap: balance; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; margin: 18px 0 0; }
+
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px;
+  border-radius: 999px; background: var(--leaf); color: var(--blush);
+  font-weight: 700; text-decoration: none; overflow-wrap: anywhere;
+}
+.btn:hover { background: #18513F; }
+.pill {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: var(--flesh); color: var(--leaf); font-size: 15px; font-weight: 700;
+}
+
+/* Header */
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.site-header .logo { display: block; line-height: 0; }
+.site-header .logo img { width: clamp(136px, 40vw, 185px); height: auto; }
+.site-header nav { display: flex; }
+.site-header nav a { padding: 12px 10px; text-decoration: none; font-weight: 700; }
+.site-header nav a:hover { text-decoration: underline; }
+
+/* Home hero: artwork below the words on phones, beside them on desktop */
+.hero { position: relative; overflow: hidden; background: var(--papaya); }
+.hero-art img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; }
+.hero .wrap { position: relative; padding-top: 48px; padding-bottom: 72vw; }
+.hero h1 { font-size: clamp(42px, 12vw, 76px); max-width: 10ch; }
+.hero .lead { max-width: 32ch; }
+.hero .btn { margin-top: 26px; }
+@media (min-width: 900px) {
+  .hero { aspect-ratio: 12 / 5; max-height: 780px; width: 100%; display: flex; align-items: center; }
+  .hero-art img { inset: 0; height: 100%; object-fit: cover; object-position: right top; }
+  .hero .wrap { padding-block: 7vw 0; }
+  .hero h1 { font-size: clamp(48px, 5.6vw, 84px); max-width: 8em; }
+}
+
+/* App list */
+#app-list { margin-top: 32px; min-height: 160px; }
+.app-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+.app-card {
+  display: flex; gap: 20px; align-items: flex-start; height: 100%; padding: 24px;
+  background: var(--blush); border-radius: 28px; text-decoration: none; transition: background .2s;
+}
+.app-card:hover { background: #FFD6C1; }
+.app-card img { width: 88px; height: 88px; border-radius: 20px; flex: none; }
+.app-card h3 { font-size: 28px; }
+.app-card p { margin: 6px 0 0; line-height: 1.4; }
+.app-card .app-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 14px; font-size: 16px; }
+@media (max-width: 420px) { .app-card { padding: 20px; gap: 16px; } .app-card img { width: 64px; height: 64px; border-radius: 15px; } }
+
+.contact { background: var(--flesh); }
+.contact .btn { margin-top: 26px; }
+.contact .lead { max-width: 46ch; }
+
+/* App pages */
+.app-nav { background: var(--blush); }
+.app-nav .wrap { display: flex; flex-wrap: wrap; column-gap: clamp(14px, 5vw, 24px); }
+.app-nav a { padding: 11px 0; text-decoration: none; font-weight: 700; font-size: clamp(16px, 4.4vw, 17px); }
+.app-nav a:hover, .app-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.app-hero { background: var(--app); color: #fff; }
+.app-hero img { width: 112px; height: 112px; border-radius: 25px; border: 2px solid rgb(255 255 255 / .35); display: block; margin-bottom: 24px; }
+.app-hero h1 { font-size: clamp(46px, 8vw, 84px); }
+.app-hero .lead { max-width: 40ch; margin-bottom: 24px; }
+.shots {
+  display: flex; gap: 16px; margin: 0; padding: 0 max(24px, calc((100vw - 1112px) / 2)) 16px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(24px, calc((100vw - 1112px) / 2));
+}
+.shots li { flex: none; width: min(68vw, 270px); scroll-snap-align: start; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 22px; }
+.features { display: grid; gap: 32px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 36px; }
+.features h3 { font-size: 24px; }
+.features p { margin: 8px 0 0; }
+.note { color: var(--leaf-soft); font-size: 16px; max-width: 70ch; margin: 48px 0 0; }
+
+/* Policies and support */
+.prose { max-width: 768px; padding-block: 56px 88px; overflow-wrap: break-word; }
+.prose h1 { font-size: clamp(36px, 6vw, 54px); }
+.prose h2 { font-size: 25px; margin: 38px 0 8px; }
+.prose p { margin: 0 0 14px; }
+.prose .lead { margin: 14px 0 18px; }
+.prose .updated { color: var(--leaf-soft); margin: 14px 0 28px; }
+.prose .btn { margin: 10px 0 6px; }
+
+/* Footer */
+.site-footer { background: var(--leaf); color: var(--blush); }
+.site-footer :focus-visible { outline-color: var(--flesh); }
+.site-footer .wrap { padding-block: 44px 32px; }
+.site-footer .logo img { width: 190px; height: auto; margin-left: -8px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; }
+.site-footer nav a { padding: 11px 0; text-decoration: none; }
+.site-footer nav a:hover { text-decoration: underline; }
+.site-footer p { margin: 18px 0 0; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .app-card { transition: none; } }
