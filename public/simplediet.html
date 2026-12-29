@@ -22,6 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <header class="site-header">
@@ -32,17 +34,22 @@
 </header>
 <main>
 <nav class="app-nav" aria-label="SimpleDiet"><div class="wrap"><a href="/simplediet" aria-current="page">Overview</a><a href="/simplediet/support">Support</a><a href="/simplediet/privacy">Privacy</a><a href="/simplediet/terms">Terms</a></div></nav>
-<section class="app-hero section">
+<section class="app-hero">
   <div class="wrap">
-    <img src="/assets/simplediet/icon.png" alt="" width="256" height="256">
+    <img class="app-icon" src="/assets/simplediet/icon.png" alt="" width="256" height="256" style="view-transition-name:simplediet-icon">
     <h1>SimpleDiet</h1>
     <p class="lead">Your food and skincare, turned into one clear label.</p>
-    <!-- When the app is live, replace this pill with: <a class="btn" href="APP_STORE_URL">Download on the App Store</a> -->
+    <!-- When the app is live, replace this pill with: <a class="btn btn-light" href="APP_STORE_URL">Download on the App Store</a> -->
     <span class="pill">Coming soon to the App Store</span>
+    <div class="fan">
+      <div class="phone fan-left"><div class="phone-screen"><img class="is-on" src="/assets/simplediet/screens/label.jpg" alt="A week of food shown as one nutrition label" width="660" height="1435"></div></div>
+      <div class="phone fan-mid"><div class="phone-screen"><img class="is-on" src="/assets/simplediet/screens/today.jpg" alt="Today screen with calories, limits and skincare for the week" width="660" height="1435"></div></div>
+      <div class="phone fan-right"><div class="phone-screen"><img class="is-on" src="/assets/simplediet/screens/skin.jpg" alt="Skincare ingredients combined in one list, with some flagged" width="660" height="1435"></div></div>
+    </div>
   </div>
 </section>
 <section class="section" aria-label="Screenshots" style="padding-bottom:0">
-  <ul class="shots" tabindex="0" aria-label="SimpleDiet screenshots">
+  <ul class="shots" data-reveal tabindex="0" aria-label="SimpleDiet screenshots">
     <li><img src="/assets/simplediet/01-today.jpg" alt="Today screen with calories, limits and skincare for the week" width="640" height="1391"></li>
     <li><img src="/assets/simplediet/02-quick-check.jpg" alt="Quick Check showing fat, sugar and salt levels for a product" width="640" height="1391"></li>
     <li><img src="/assets/simplediet/03-diet.jpg" alt="A week of food shown as one nutrition label" width="640" height="1391"></li>
@@ -55,14 +62,14 @@
 </section>
 <section class="section">
   <div class="wrap">
-    <h2>What it does</h2>
+    <h2 data-reveal>What it does</h2>
     <div class="features">
-      <div><h3>See your own nutrition label</h3><p>Scan a barcode, photograph a label or search. SimpleDiet builds one Nutrition Facts label from what you eat and drink, checked against WHO and FDA reference values.</p></div>
-      <div><h3>Know what’s on your skin</h3><p>Add creams, soaps and shampoos to see their ingredients in one list. Fragrance allergens and other ingredients covered by EU cosmetics rules are flagged.</p></div>
-      <div><h3>Check before you buy</h3><p>Quick Check shows whether a product is high, medium or low in fat, sugars and salt, without saving it.</p></div>
-      <div><h3>Set goals and alerts</h3><p>Choose goals such as keeping sodium under 2,000 mg, and get an alert when you pass a limit.</p></div>
-      <div><h3>Private by design</h3><p>No ads, no tracking and no SimpleDiet server. Your data stays on your device, with optional sync to your own private iCloud.</p></div>
-      <div><h3>Pay once</h3><p>No subscription and no in-app purchases.</p></div>
+      <div data-reveal><h3>See your own nutrition label</h3><p>Scan a barcode, photograph a label or search. SimpleDiet builds one Nutrition Facts label from what you eat and drink, checked against WHO and FDA reference values.</p></div>
+      <div data-reveal><h3>Know what’s on your skin</h3><p>Add creams, soaps and shampoos to see their ingredients in one list. Fragrance allergens and other ingredients covered by EU cosmetics rules are flagged.</p></div>
+      <div data-reveal><h3>Check before you buy</h3><p>Quick Check shows whether a product is high, medium or low in fat, sugars and salt, without saving it.</p></div>
+      <div data-reveal><h3>Set goals and alerts</h3><p>Choose goals such as keeping sodium under 2,000 mg, and get an alert when you pass a limit.</p></div>
+      <div data-reveal><h3>Private by design</h3><p>No ads, no tracking and no SimpleDiet server. Your data stays on your device, with optional sync to your own private iCloud.</p></div>
+      <div data-reveal><h3>Pay once</h3><p>No subscription and no in-app purchases.</p></div>
     </div>
     <p class="note">SimpleDiet tracks labelled products only and gives general information, not medical advice. Product data comes from Open Food Facts and Open Beauty Facts (ODbL).</p>
   </div>

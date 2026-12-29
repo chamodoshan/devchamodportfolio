@@ -22,7 +22,7 @@ Never invent features, ratings, user numbers or policy text.
 1. **Images** go in `public/assets/<slug>/`. Icon: `sips -Z 256 icon.png --out icon.png`. Screenshots: `sips --resampleWidth 640 -s format jpeg -s formatOptions 80 in.png --out 01-name.jpg`.
 2. **Pages:** copy `public/simplediet.html` to `public/<slug>.html`, and `public/simplediet/` to `public/<slug>/`. In each copy change the title, description, canonical and `og:` tags, app nav links, content, and image paths and sizes. For the app's colour, add `style="background:#..."` to its `.app-hero` section and check white text is readable on it.
 3. **Policies:** copy the wording exactly from the app's files. The website contact is always `support@papayaloop.com`. If the source file has a different contact, tell the user that the copy in the app needs the same change.
-4. **Home page:** add an entry to `public/data.js`, and a link inside the `<noscript>` in `public/index.html`.
+4. **Home page:** save 3 to 6 plain app screens (no frame, no caption) at 660 px wide in `public/assets/<slug>/screens/`. Fill in every field of a new entry in `public/data.js`; the animated scene is built from it. Chips and feature text must be true of the app and match the screen shown, and a link inside the `<noscript>` in `public/index.html`.
 5. Search the new files for "simplediet" to catch anything left over.
 
 ## Put an app live on the App Store

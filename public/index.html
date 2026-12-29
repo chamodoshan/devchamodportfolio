@@ -49,6 +49,8 @@
  ]
 }
 </script>
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <header class="site-header">
@@ -59,28 +61,63 @@
 </header>
 <main>
 <section class="hero">
-  <picture class="hero-art">
-    <source media="(min-width: 900px)" srcset="/assets/hero-desktop.svg">
-    <img src="/assets/hero-phone.svg" alt="">
-  </picture>
+  <svg class="ribbon ribbon-hero" viewBox="-110 -261 990 484" aria-hidden="true">
+<g class="fruit" data-at="0.322" transform="translate(0 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.479" transform="translate(330 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.636" transform="translate(660 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.793" transform="translate(990 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<path class="line" pathLength="1" d="M-1700 -232C-90.75 -232 -44 -187 0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122C44 -187 90.75 -232 165 -232C239.25 -232 286 -187 330 -122C376 -54 440 -34 440 78C440 140 394 194 330 194C266 194 220 140 220 78C220 -34 284 -54 330 -122C374 -187 420.75 -232 495 -232C569.25 -232 616 -187 660 -122C706 -54 770 -34 770 78C770 140 724 194 660 194C596 194 550 140 550 78C550 -34 614 -54 660 -122C704 -187 750.75 -232 825 -232C899.25 -232 946 -187 990 -122C1036 -54 1100 -34 1100 78C1100 140 1054 194 990 194C926 194 880 140 880 78C880 -34 944 -54 990 -122C1034 -187 1080.75 -232 1155 -232C1390 -232 1890 -232 2590 -232"/>
+<g class="cross" data-at="0.348" transform="translate(0 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.505" transform="translate(330 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.662" transform="translate(660 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.819" transform="translate(990 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+</svg>
   <div class="wrap">
-    <h1>Simple apps for everyday life</h1>
+    <h1><span>Simple apps for</span> <span>everyday life</span></h1>
     <p class="lead">Papaya Loop makes small, useful apps that do one job well.</p>
     <a class="btn" href="#apps">See our apps</a>
   </div>
 </section>
-<section class="section" id="apps">
-  <div class="wrap">
-    <h2>Our apps</h2>
-    <div id="app-list"><noscript><a href="/simplediet">SimpleDiet</a></noscript></div>
+<section class="ride">
+  <div class="ride-stage">
+    <p class="ride-plain">Small apps. One job each. Done well.</p>
+    <svg viewBox="-150 -290 300 545" aria-hidden="true">
+      <path id="ride-all" d="M-2800 -232C-90.75 -232 -44 -187 0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122C44 -187 90.75 -232 165 -232L2800 -232"/>
+      <path class="ride-ribbon" d="M-2800 -232C-90.75 -232 -44 -187 0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122C44 -187 90.75 -232 165 -232L2800 -232"/>
+      <text dy="19"><textPath href="#ride-all">Small apps. One job each. Done well.</textPath></text>
+      <path id="ride-out" d="M0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122C44 -187 90.75 -232 165 -232L2800 -232"/>
+      <path class="ride-gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/>
+      <path class="ride-ribbon" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/>
+      <text dy="19"><textPath href="#ride-out">Small apps. One job each. Done well.</textPath></text>
+    </svg>
   </div>
 </section>
-<section class="section contact" id="contact">
+<section id="apps" aria-label="Our apps">
+  <div id="app-list"><noscript><div class="wrap"><h2>Our apps</h2><p><a href="/simplediet">SimpleDiet</a>: your food and skincare, turned into one clear label.</p></div></noscript></div>
+</section>
+<section class="closing" id="contact">
   <div class="wrap">
-    <h2>Say hello</h2>
-    <p class="lead">Got a question, a problem or an idea for one of our apps? Send us an email.</p>
-    <a class="btn" href="mailto:support@papayaloop.com">support@papayaloop.com</a>
+    <h2 data-reveal>Say hello</h2>
+    <p class="lead" data-reveal>Got a question, a problem or an idea for one of our apps? Send us an email.</p>
+    <a class="btn btn-light" data-reveal href="mailto:support@papayaloop.com">support@papayaloop.com</a>
   </div>
+  <svg class="ribbon ribbon-closing" viewBox="-110 -261 990 484" aria-hidden="true">
+<g class="fruit" data-at="0.219" transform="translate(0 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.326" transform="translate(330 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.432" transform="translate(660 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.539" transform="translate(990 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.646" transform="translate(1320 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.752" transform="translate(1650 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<g class="fruit" data-at="0.859" transform="translate(1980 0)"><g><path class="flesh" d="M0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122Z"/><g class="seeds"><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 -14) rotate(0)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(-33 42) rotate(10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(33 42) rotate(-10)"/><path d="M0-21C10.5-21 14.5-7 14.5 3.5C14.5 14 8 21 0 21C-8 21-14.5 14-14.5 3.5C-14.5-7-10.5-21 0-21Z" transform="translate(0 98) rotate(0)"/></g></g></g>
+<path class="line" pathLength="1" d="M-1700 -232C-90.75 -232 -44 -187 0 -122C46 -54 110 -34 110 78C110 140 64 194 0 194C-64 194 -110 140 -110 78C-110 -34 -46 -54 0 -122C44 -187 90.75 -232 165 -232C239.25 -232 286 -187 330 -122C376 -54 440 -34 440 78C440 140 394 194 330 194C266 194 220 140 220 78C220 -34 284 -54 330 -122C374 -187 420.75 -232 495 -232C569.25 -232 616 -187 660 -122C706 -54 770 -34 770 78C770 140 724 194 660 194C596 194 550 140 550 78C550 -34 614 -54 660 -122C704 -187 750.75 -232 825 -232C899.25 -232 946 -187 990 -122C1036 -54 1100 -34 1100 78C1100 140 1054 194 990 194C926 194 880 140 880 78C880 -34 944 -54 990 -122C1034 -187 1080.75 -232 1155 -232C1229.25 -232 1276 -187 1320 -122C1366 -54 1430 -34 1430 78C1430 140 1384 194 1320 194C1256 194 1210 140 1210 78C1210 -34 1274 -54 1320 -122C1364 -187 1410.75 -232 1485 -232C1559.25 -232 1606 -187 1650 -122C1696 -54 1760 -34 1760 78C1760 140 1714 194 1650 194C1586 194 1540 140 1540 78C1540 -34 1604 -54 1650 -122C1694 -187 1740.75 -232 1815 -232C1889.25 -232 1936 -187 1980 -122C2026 -54 2090 -34 2090 78C2090 140 2044 194 1980 194C1916 194 1870 140 1870 78C1870 -34 1934 -54 1980 -122C2024 -187 2070.75 -232 2145 -232C2380 -232 2880 -232 3580 -232"/>
+<g class="cross" data-at="0.237" transform="translate(0 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.343" transform="translate(330 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.450" transform="translate(660 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.557" transform="translate(990 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.663" transform="translate(1320 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.770" transform="translate(1650 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+<g class="cross" data-at="0.877" transform="translate(1980 0)"><path class="gap" d="M-14.26 -102.9C-9.38 -108.88 -4.6 -115.2 0 -122C15.84 -145.4 32.04 -166.21 49.74 -183.26"/><path class="over" d="M-84.53 -21.2C-61.68 -57.68 -27.6 -81.2 0 -122C26.4 -161 53.79 -192.8 87.52 -212"/></g>
+</svg>
 </section>
 </main>
 <footer class="site-footer">
