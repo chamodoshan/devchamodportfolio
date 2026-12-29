@@ -5,7 +5,7 @@ description: Add a new app to the Papaya Loop website, or update an existing one
 
 # Add or update an app on papayaloop.com
 
-Static site, no build step. Cloudflare Pages publishes the `public/` folder.
+Static site, no build step. Cloudflare publishes the `public/` folder when `main` is pushed.
 `public/simplediet.html` and `public/simplediet/` are the reference to copy.
 
 ## Collect first
@@ -28,6 +28,11 @@ Never invent features, ratings, user numbers or policy text.
 ## Put an app live on the App Store
 1. In `public/data.js`, set `status` to `"Available"`.
 2. In `public/<slug>.html`, replace the "Coming soon" pill with `<a class="btn" href="APP_STORE_URL">Download on the App Store</a>`.
+3. **Search, only at launch:** the user wants an app promoted in search once it is on the App Store, not before.
+   - Add the app's pages to `public/sitemap.xml`.
+   - Put the words people search for in the title, description and `og:` tags of `public/<slug>.html`.
+   - Add a `MobileApplication` JSON-LD block to that page. Never add ratings or reviews that are not real.
+   - Remind the user to request indexing for the page in Google Search Console.
 
 ## Update a policy
 Copy the new text and "Last updated" date from the app's file into `public/<slug>/privacy.html` or `terms.html`.
