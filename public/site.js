@@ -19,29 +19,6 @@
     $$("[data-reveal]").forEach((el) => seen.observe(el));
   }
 
-  // The sentence that rides the ribbon. It is drawn twice: once under the crossing, once over it.
-  const ride = document.querySelector(".ride");
-  let moveText = () => {};
-  if (ride && !calm) {
-    const svg = ride.querySelector("svg");
-    const [under, over] = ride.querySelectorAll("textPath");
-    const all = ride.querySelector("#ride-all");
-    const total = all.getTotalLength();
-    const out = total - ride.querySelector("#ride-out").getTotalLength();
-    moveText = () => {
-      const box = ride.getBoundingClientRect();
-      if (box.top > innerHeight || box.bottom < 0) return;
-      const half = innerWidth / 2 / svg.getScreenCTM().a;
-      const p = clamp((innerHeight * 0.5 - box.top) / (box.height - innerHeight * 0.5));
-      const from = total - 2800 + half * 0.75;           // first word just coming in on the right
-      const to = 2800 - half * 0.1 - under.getComputedTextLength(); // last word on the left
-      const at = from + (to - from) * p;
-      under.setAttribute("startOffset", at);
-      over.setAttribute("startOffset", at - out);
-    };
-    document.fonts.ready.then(moveText);
-  }
-
   // Hero: draw on load, seeds follow the pointer
   const hero = document.querySelector(".hero");
   const heroRibbon = document.querySelector(".hero .ribbon");
@@ -81,7 +58,6 @@
     queued = false;
     const view = innerHeight;
     if (hero) hero.style.setProperty("--leave", clamp(scrollY / hero.offsetHeight).toFixed(3));
-    moveText();
     if (closing) {
       const box = closing.getBoundingClientRect();
       const room = Math.min(view * 0.75, document.documentElement.scrollHeight - (box.top + scrollY));

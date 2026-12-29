@@ -88,19 +88,6 @@ h2 { font-size: clamp(30px, 4vw, 44px); }
   .ribbon-hero { width: 68vw; left: 57.4vw; top: 1.2vw; bottom: auto; }
 }
 
-/* A sentence that rides the ribbon */
-.ride { height: 330vh; }
-.ride-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; }
-.ride svg { width: 100%; height: 84svh; margin-top: 60px; overflow: visible; }
-.ride path { fill: none; }
-.ride-ribbon { stroke: var(--papaya); stroke-width: 84; }
-.ride-gap { stroke: var(--paper); stroke-width: 112; }
-.ride text { font: 800 58px "Gabarito", system-ui, sans-serif; fill: var(--leaf); }
-.ride-plain { position: absolute; margin: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-html:not(.js) .ride, html:not(.js) .ride-stage { height: auto; }
-html:not(.js) .ride svg { display: none; }
-html:not(.js) .ride-plain { position: static; width: auto; height: auto; clip-path: none; white-space: normal; padding: 96px 24px; font-size: clamp(36px, 7vw, 88px); font-weight: 800; line-height: 1.1; text-align: center; }
-
 /* App scenes */
 .phone {
   position: relative; background: #0B0D0C; padding: 2.4%; border-radius: 15% / 7%;
@@ -175,7 +162,8 @@ html:not(.js) .ride-plain { position: static; width: auto; height: auto; clip-pa
   .chips { display: none; }
 }
 /* Going through the papaya */
-.gate-title { color: var(--leaf); text-align: center; padding: 72px 24px 32px; font-size: clamp(34px, 5vw, 60px); }
+.gate-title { color: var(--leaf); text-align: center; padding: 72px 24px 32px; }
+.gate-title p { margin: 0 0 48px; font-size: clamp(34px, 6vw, 72px); font-weight: 800; line-height: 1.1; text-wrap: balance; }
 .gate, .gate-icon, .gate-name { display: none; }
 @media (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   .scene { height: calc((1 + var(--gate)) * 100svh + var(--count) * 75vh); position: relative; }
@@ -185,6 +173,7 @@ html:not(.js) .ride-plain { position: static; width: auto; height: auto; clip-pa
   .gate { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .gate path { fill: none; }
   .gate-line { stroke: var(--papaya); stroke-width: 58; }
+  .gate text { font: 800 41px "Gabarito", system-ui, sans-serif; fill: var(--leaf); }
   .gate-gap { stroke: var(--paper); stroke-width: 84; }
   .gate-name { display: block; position: absolute; left: 0; right: 0; bottom: 3svh; margin: 0; text-align: center; color: var(--leaf); font-size: clamp(30px, 5svh, 48px); font-weight: 800; line-height: 1; }
   .gate-icon { display: block; position: absolute; left: 50%; top: 58%; width: min(17svh, 32vw); translate: -50% -50%; z-index: 3; pointer-events: none; border-radius: 23%; opacity: calc(1 - var(--open, 0) * 2.6); scale: calc(1 + var(--open, 0) * 2.4); }
