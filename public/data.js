@@ -11,7 +11,7 @@ window.APPS = [
     status: "Coming soon",
     icon: "/assets/simplediet/icon.png",
     page: "/simplediet",
-    color: "#07776D",
+    color: "#0F766E",
     colorDeep: "#04443F",
     features: [
       {
